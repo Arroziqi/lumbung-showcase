@@ -24,25 +24,29 @@ Everything belongs to the **household**, not to one person, and the product is b
 Indonesian context: Bahasa Indonesia UI, rupiah, `Asia/Jakarta`, and the way people write
 amounts (`10k`, `15rb`, `1,5jt`).
 
-## The user journey
+## A week with Lumbung
 
 ```mermaid
-journey
-  title A week with Lumbung
-  section Monday
-    Owner sets this month's budget on the web: 4: Owner
-    Weekly targets appear for every week: 5: Owner
-  section Every day
-    Member sends "teh 10k, gula 15k" to the bot: 5: Member
-    Bot replies "Tercatat Rp25.000": 5: Member
-    Member photographs a receipt: 4: Member
-    Member fixes "kategori jajan" by chat: 4: Member
-  section Mid-week
-    Member asks "sisa minggu ini?": 5: Member
-    Dashboard shows pace against the target: 4: Owner
-  section Next Monday
-    Weekly recap arrives at 07.00: 5: Owner, Member
-    Next week's target re-balances by itself: 5: Owner
+flowchart LR
+  subgraph MON["Monday"]
+    direction TB
+    m1["Owner sets this month's<br/>budget on the web"] --> m2["Weekly targets appear<br/>for every week"]
+  end
+  subgraph DAY["Every day"]
+    direction TB
+    d1["Member sends<br/>teh 10k, gula 15k<br/>to the bot"] --> d2["Bot replies<br/>Tercatat Rp25.000"]
+    d2 --> d3["Member photographs<br/>a receipt"]
+    d3 --> d4["Member fixes it by chat:<br/>kategori jajan"]
+  end
+  subgraph MID["Mid-week"]
+    direction TB
+    w1["Member asks<br/>sisa minggu ini?"] --> w2["Dashboard shows the pace<br/>against the target"]
+  end
+  subgraph NEXT["Next Monday"]
+    direction TB
+    n1["Weekly recap<br/>arrives at 07.00"] --> n2["Next week's target<br/>re-balances by itself"]
+  end
+  MON --> DAY --> MID --> NEXT
 ```
 
 ## Features and their status

@@ -9,19 +9,25 @@ never edited in meaning; a later ADR amends or supersedes it, so the history of 
 stays readable.
 
 ```mermaid
-timeline
-  title When the ADRs were accepted
-  25 Nov : 0001–0015 foundation - modular monolith, tenancy, money, schema per module, events, budget engine, API style, auth, frontend, monorepo, soft delete, zero-cost deployment, design as code, product name
-  29 Nov : 0017–0019 native local environment, CI pipeline, API hosting
-  30 Nov : 0020–0021 end-to-end workflow with Playwright and Mailpit
-  01 Dec : 0022–0024 test clock, WebP profile photos, accessibility checks
-  02 Dec : 0025–0028 capture module, Telegram adapter, job runner, XLSX reader
-  03 Dec : 0029–0030 fake Telegram Bot API, QR codes
-  06 Dec : 0031–0034 budget periods, planning module, reminders, insights
-  17 Dec : 0035 photo entry with self-hosted OCR
-  21 Dec : 0036 Telegram groups and invitations
-         : 0037 chat understanding modes, proposed
+xychart-beta
+  title "ADRs accepted per day (35 of 37 have a recorded date)"
+  x-axis ["25 Nov", "29 Nov", "30 Nov", "01 Dec", "02 Dec", "03 Dec", "06 Dec", "17 Dec", "21 Dec"]
+  y-axis "ADRs" 0 --> 16
+  bar [15, 3, 2, 3, 4, 2, 4, 1, 1]
 ```
+
+| Accepted | ADRs | About |
+| -------- | ---- | ----- |
+| 25 Nov | 0001–0015 | Foundation: modular monolith, tenancy, money, schema per module, events, budget engine, API style, auth, frontend, monorepo, soft delete, zero-cost deployment, design as code, product name |
+| 29 Nov | 0017–0019 | Native local environment, CI pipeline, API hosting |
+| 30 Nov | 0020–0021 | End-to-end workflow with Playwright and Mailpit |
+| 01 Dec | 0022–0024 | Test clock, WebP profile photos, accessibility checks |
+| 02 Dec | 0025–0028 | Capture module, Telegram adapter, job runner, XLSX reader |
+| 03 Dec | 0029–0030 | Fake Telegram Bot API, QR codes |
+| 06 Dec | 0031–0034 | Budget periods, planning module, reminders, insights |
+| 17 Dec | 0035 | Photo entry with self-hosted OCR |
+| 21 Dec | 0036 | Telegram groups and invitations |
+| — | 0037 | Chat understanding modes (*Proposed*) |
 
 *ADR-0016 (profile photos stored in PostgreSQL) is also accepted; it was later amended by
 ADR-0023.*
