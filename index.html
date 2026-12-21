@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumbung — household budgeting, by chat</title>
+  <meta name="description" content="Lumbung: a household expense tracker with adaptive weekly budgets, a Telegram bot and receipt photos. Go, Next.js, PostgreSQL.">
+  <meta property="og:title" content="Lumbung — household budgeting, by chat">
+  <meta property="og:description" content="Adaptive weekly budgets, a Telegram bot and receipt photos. Go modular monolith · Next.js · PostgreSQL.">
+  <meta property="og:image" content="docs/screenshots/overview-desktop.png">
+  <link rel="icon" href="demo/brand/lumbung-mark.svg">
+  <style>
+    :root { --brand: #047860; --brand-dark: #065F4D; --soft: #ECFDF7; --ink: #1C1C1A; --muted: #5C5C56; --line: #E2E2DE; --bg: #F7F7F5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+    a { color: var(--brand); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header { padding: 72px 0 40px; text-align: center; }
+    header img { width: 64px; height: 64px; }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin: 16px 0 12px; letter-spacing: -0.02em; }
+    .lead { font-size: 1.2rem; color: var(--muted); max-width: 680px; margin: 0 auto 28px; }
+    .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+    .btn.primary { background: var(--brand); color: #fff; }
+    .btn.primary:hover { background: var(--brand-dark); }
+    .btn.ghost { border: 1px solid var(--line); background: #fff; color: var(--ink); }
+    .stack { margin-top: 20px; color: var(--muted); font-size: .95rem; }
+    .hero-shot { display: grid; grid-template-columns: 1fr 2.6fr; gap: 20px; align-items: end; margin: 24px 0 64px; }
+    .hero-shot img { width: 100%; border-radius: 16px; box-shadow: 0 12px 40px rgba(0,0,0,.12); background: #fff; }
+    section { padding: 48px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: 1.6rem; margin: 0 0 24px; letter-spacing: -0.01em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+    .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); }
+    code { background: var(--soft); color: var(--brand-dark); padding: 1px 6px; border-radius: 6px; font-size: .92em; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; text-align: center; }
+    .stat b { display: block; font-size: 2rem; color: var(--brand); }
+    .stat span { color: var(--muted); font-size: .95rem; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .gallery img { width: 100%; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+    .wide { grid-column: span 3; }
+    footer { padding: 40px 0 64px; color: var(--muted); font-size: .9rem; text-align: center; border-top: 1px solid var(--line); }
+    @media (max-width: 720px) { .hero-shot { grid-template-columns: 1fr; } .hero-shot .desk { display: none; } .gallery { grid-template-columns: 1fr; } .wide { grid-column: auto; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="demo/brand/lumbung-mark.svg" alt="Lumbung logo">
+      <h1>Household budgeting<br>as fast as a chat message</h1>
+      <p class="lead">Lumbung tracks a family's spending with weekly targets that re-balance themselves, a Telegram bot that records <code>teh 10k, gula 15k</code>, and receipt photos read by a self-hosted OCR.</p>
+      <div class="cta">
+        <a class="btn primary" href="demo/prototype/#/overview">▶ Open the live demo</a>
+        <a class="btn ghost" href="https://github.com/Arroziqi/lumbung-showcase">Read the case study</a>
+      </div>
+      <p class="stack">Go modular monolith · Next.js 16 · PostgreSQL · Telegram Bot API · Playwright</p>
+    </header>
+
+    <div class="hero-shot">
+      <img src="docs/screenshots/bot-mobile.png" alt="Telegram bot recording an expense and answering a question">
+      <img class="desk" src="docs/screenshots/overview-desktop.png" alt="Overview with income, forecast and findings">
+    </div>
+
+    <section>
+      <h2>What it does</h2>
+      <div class="grid">
+        <div class="card"><h3>Adaptive weekly budget</h3><p>A monthly budget becomes weekly targets that re-balance after every week. Past targets are never rewritten.</p></div>
+        <div class="card"><h3>Record by chat</h3><p>Entries, corrections, questions and a weekly recap in Telegram, in private chats and family groups.</p></div>
+        <div class="card"><h3>Receipt photos</h3><p>Receipts, bank transfers and QRIS proofs are read by a self-hosted OCR and turned into entries.</p></div>
+        <div class="card"><h3>Paste or import</h3><p>Paste a receipt or a spreadsheet range, or import CSV/XLSX with a template and column mapping.</p></div>
+        <div class="card"><h3>Forecast and findings</h3><p>Income and savings rate, an end-of-period forecast that explains itself, rule-based insights.</p></div>
+        <div class="card"><h3>Made for a household</h3><p>Owners and members, invitations, Bahasa Indonesia UI, light and dark themes, phone and desktop.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Built like a product, not a side project</h2>
+      <div class="stats">
+        <div class="stat"><b>37</b><span>architecture decision records</span></div>
+        <div class="stat"><b>59</b><span>API operations, contract-first (OpenAPI 3.1)</span></div>
+        <div class="stat"><b>400</b><span>Go test functions, unit and integration</span></div>
+        <div class="stat"><b>33</b><span>Playwright journeys on phone and desktop</span></div>
+      </div>
+      <div class="grid" style="margin-top:24px">
+        <div class="card"><h3>Spec-first</h3><p>Numbered requirements, business rules and user stories lead the code; open questions are decided, never guessed.</p></div>
+        <div class="card"><h3>Modular monolith</h3><p>Seven bounded contexts with their own schemas and public contracts, ready to be split into services.</p></div>
+        <div class="card"><h3>Correct money</h3><p>Integer Rupiah only, server-side totals, a budget engine pinned by golden test vectors.</p></div>
+        <div class="card"><h3>Exactly-once chat</h3><p>Session-locked polling, an update log and a reply outbox, tested end to end with a fake Bot API.</p></div>
+      </div>
+      <p style="margin-top:20px"><a href="https://github.com/Arroziqi/lumbung-showcase/blob/main/docs/architecture.md">Architecture</a> · <a href="https://github.com/Arroziqi/lumbung-showcase/blob/main/docs/engineering.md">How it was built</a></p>
+    </section>
+
+    <section>
+      <h2>Screens</h2>
+      <div class="gallery">
+        <img src="docs/screenshots/overview-mobile.png" alt="Overview on a phone">
+        <img src="docs/screenshots/budget-mobile.png" alt="Budget with weekly targets">
+        <img src="docs/screenshots/overview-dark-mobile.png" alt="Overview in dark theme">
+        <img class="wide" src="docs/screenshots/transactions-desktop.png" alt="Transaction history">
+        <img class="wide" src="docs/screenshots/trends-desktop.png" alt="Spending trends">
+      </div>
+    </section>
+
+    <section>
+      <h2>About the demo</h2>
+      <p>The demo is the clickable prototype every screen was designed and reviewed in. It runs in your browser with sample data (the fictional “Keluarga Ani”), so nothing you type leaves your device. Use the toolbar to switch screen, phone or desktop size, theme, role, and empty, loading or error states. The UI is in Bahasa Indonesia.</p>
+      <p>The application source code is private because a commercial edition is in development. I am glad to walk through it in an interview.</p>
+    </section>
+  </div>
+  <footer>© 2026 Arroziqi · Lumbung · shared for portfolio viewing</footer>
+</body>
+</html>
