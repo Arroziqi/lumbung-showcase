@@ -40,8 +40,26 @@
     .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .gallery img { width: 100%; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
     .wide { grid-column: span 3; }
+    .figure { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+    .figure svg { width: 100%; height: auto; display: block; }
+    .figure figcaption { color: var(--muted); font-size: .92rem; margin-top: 10px; }
+    .two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; align-items: start; }
+    table.t { width: 100%; border-collapse: collapse; font-size: .95rem; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    table.t th, table.t td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; }
+    table.t th:first-child, table.t td:first-child { text-align: left; }
+    table.t thead th { background: var(--soft); color: var(--brand-dark); font-weight: 600; }
+    .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; counter-reset: s; }
+    .steps li { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; counter-increment: s; }
+    .steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; font-size: .85rem; margin-bottom: 6px; }
+    .steps b { display: block; }
+    .steps span { color: var(--muted); font-size: .92rem; }
+    .docs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .docs a { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; text-decoration: none; color: var(--ink); }
+    .docs a b { color: var(--brand); display: block; }
+    .docs a span { color: var(--muted); font-size: .9rem; }
+    .note { color: var(--muted); font-size: .92rem; }
     footer { padding: 40px 0 64px; color: var(--muted); font-size: .9rem; text-align: center; border-top: 1px solid var(--line); }
-    @media (max-width: 720px) { .hero-shot { grid-template-columns: 1fr; } .hero-shot .desk { display: none; } .gallery { grid-template-columns: 1fr; } .wide { grid-column: auto; } }
+    @media (max-width: 720px) { .two { grid-template-columns: 1fr; } .hero-shot { grid-template-columns: 1fr; } .hero-shot .desk { display: none; } .gallery { grid-template-columns: 1fr; } .wide { grid-column: auto; } }
   </style>
 </head>
 <body>
@@ -59,7 +77,7 @@
 
     <div class="hero-shot">
       <img src="docs/screenshots/bot-mobile.png" alt="Telegram bot recording an expense and answering a question">
-      <img class="desk" src="docs/screenshots/overview-desktop.png" alt="Overview with income, forecast and findings">
+      <img class="desk" src="docs/screenshots/overview-desktop.png" alt="Overview on desktop, from the prototype">
     </div>
 
     <section>
@@ -69,9 +87,129 @@
         <div class="card"><h3>Record by chat</h3><p>Entries, corrections, questions and a weekly recap in Telegram, in private chats and family groups.</p></div>
         <div class="card"><h3>Receipt photos</h3><p>Receipts, bank transfers and QRIS proofs are read by a self-hosted OCR and turned into entries.</p></div>
         <div class="card"><h3>Paste or import</h3><p>Paste a receipt or a spreadsheet range, or import CSV/XLSX with a template and column mapping.</p></div>
-        <div class="card"><h3>Forecast and findings</h3><p>Income and savings rate, an end-of-period forecast that explains itself, rule-based insights.</p></div>
+        <div class="card"><h3>Income and payday periods</h3><p>Income and savings rate; budget periods that start on payday. Trends, a forecast and insights are designed and next.</p></div>
         <div class="card"><h3>Made for a household</h3><p>Owners and members, invitations, Bahasa Indonesia UI, light and dark themes, phone and desktop.</p></div>
       </div>
+    </section>
+
+
+    <section>
+      <h2>A budget that adapts every week</h2>
+      <div class="two">
+        <figure class="figure" style="margin:0">
+          <svg viewBox="0 0 520 300" role="img" aria-labelledby="bt bd">
+            <title id="bt">Weekly spending against targets, February 2027</title>
+            <desc id="bd">Budget 2,000,000 rupiah over four weeks. Week 1 target 500 thousand, spent 450. Week 2 target 516.7, spent 550. Week 3 target 500, spent 700. Week 4 target re-balanced to 300.</desc>
+            <g font-family="system-ui, sans-serif" font-size="12" fill="#5C5C56">
+              <line x1="60" y1="250" x2="500" y2="250" stroke="#E2E2DE"/>
+              <line x1="60" y1="190" x2="500" y2="190" stroke="#F0F0EC"/>
+              <line x1="60" y1="130" x2="500" y2="130" stroke="#F0F0EC"/>
+              <line x1="60" y1="70" x2="500" y2="70" stroke="#F0F0EC"/>
+              <text x="52" y="254" text-anchor="end">0</text>
+              <text x="52" y="194" text-anchor="end">200</text>
+              <text x="52" y="134" text-anchor="end">400</text>
+              <text x="52" y="74" text-anchor="end">600</text>
+              <text x="52" y="22" text-anchor="end">Rp rb</text>
+              <!-- y = 250 - v*0.3 -->
+              <rect x="90"  y="115" width="44" height="135" rx="5" fill="#047860"/>
+              <rect x="200" y="85"  width="44" height="165" rx="5" fill="#B45309"/>
+              <rect x="310" y="40"  width="44" height="210" rx="5" fill="#B45309"/>
+              <rect x="420" y="160" width="44" height="90"  rx="5" fill="none" stroke="#047860" stroke-width="2" stroke-dasharray="5 4"/>
+              <g stroke="#1C1C1A" stroke-width="3" stroke-linecap="round">
+                <line x1="80"  y1="100" x2="144" y2="100"/>
+                <line x1="190" y1="95"  x2="254" y2="95"/>
+                <line x1="300" y1="100" x2="364" y2="100"/>
+                <line x1="410" y1="160" x2="474" y2="160"/>
+              </g>
+              <g fill="#1C1C1A" font-weight="600" text-anchor="middle">
+                <text x="112" y="108" fill="#fff">450</text>
+                <text x="222" y="78">550</text>
+                <text x="332" y="33">700</text>
+                <text x="442" y="152">300</text>
+              </g>
+              <g text-anchor="middle">
+                <text x="112" y="270">Minggu 1</text>
+                <text x="222" y="270">Minggu 2</text>
+                <text x="332" y="270">Minggu 3</text>
+                <text x="442" y="270">Minggu 4</text>
+              </g>
+              <g transform="translate(70 288)">
+                <rect width="12" height="12" y="-10" rx="2" fill="#047860"/><text x="18">spent, under target</text>
+                <rect x="150" width="12" height="12" y="-10" rx="2" fill="#B45309"/><text x="168">spent, over target</text>
+                <line x1="300" x2="318" y1="-4" y2="-4" stroke="#1C1C1A" stroke-width="3"/><text x="324">weekly target</text>
+              </g>
+            </g>
+          </svg>
+          <figcaption>Budget Rp2.000.000 for February 2027. Every week's spending moves the targets of the weeks after it; the last week drops to Rp300.000 after an expensive third week. Closed weeks are never rewritten.</figcaption>
+        </figure>
+        <div>
+          <table class="t">
+            <thead><tr><th>After</th><th>W2</th><th>W3</th><th>W4</th></tr></thead>
+            <tbody>
+              <tr><td>Created</td><td>500.000</td><td>500.000</td><td>500.000</td></tr>
+              <tr><td>W1 spent 450.000</td><td>516.667</td><td>516.667</td><td>516.666</td></tr>
+              <tr><td>W2 spent 550.000</td><td>🔒</td><td>500.000</td><td>500.000</td></tr>
+              <tr><td>W3 spent 700.000</td><td>🔒</td><td>🔒</td><td><b>300.000</b></td></tr>
+            </tbody>
+          </table>
+          <p class="note">Integer rupiah only; the largest-remainder method keeps the sum exact (516.667 + 516.667 + 516.666 = 1.500.000). These rows are golden test vectors in the specification, and the engine is tested against them. <a href="https://github.com/Arroziqi/lumbung-showcase/blob/main/docs/domain/budget-engine.md">How the engine works →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Architecture at a glance</h2>
+      <figure class="figure" style="margin:0">
+        <svg viewBox="0 0 760 330" role="img" aria-labelledby="at ad">
+          <title id="at">Lumbung architecture</title>
+          <desc id="ad">The web app and Telegram reach one Go API made of seven modules, each with its own PostgreSQL schema. Capture parses chat, photos and imports and writes through ledger. Budgeting and reporting read from ledger.</desc>
+          <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5C5C56"/></marker></defs>
+          <g font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">
+            <rect x="10" y="40" width="130" height="54" rx="10" fill="#fff" stroke="#E2E2DE"/><text x="75" y="63" font-weight="600">Web app</text><text x="75" y="81" fill="#5C5C56" font-size="11">Next.js 16 · React 19</text>
+            <rect x="10" y="130" width="130" height="54" rx="10" fill="#fff" stroke="#E2E2DE"/><text x="75" y="153" font-weight="600">Telegram</text><text x="75" y="171" fill="#5C5C56" font-size="11">chats and groups</text>
+            <rect x="10" y="220" width="130" height="54" rx="10" fill="#fff" stroke="#E2E2DE"/><text x="75" y="243" font-weight="600">OCR service</text><text x="75" y="261" fill="#5C5C56" font-size="11">self-hosted</text>
+            <rect x="175" y="10" width="440" height="300" rx="14" fill="#ECFDF7" stroke="#047860"/>
+            <text x="395" y="32" font-weight="700" fill="#065F4D">Go API — one binary, seven modules</text>
+            <g>
+              <rect x="195" y="50" width="120" height="44" rx="8" fill="#fff" stroke="#047860"/><text x="255" y="77">identity</text>
+              <rect x="335" y="50" width="120" height="44" rx="8" fill="#fff" stroke="#047860"/><text x="395" y="77">household</text>
+              <rect x="475" y="50" width="120" height="44" rx="8" fill="#fff" stroke="#047860"/><text x="535" y="77">notification</text>
+              <rect x="195" y="140" width="120" height="44" rx="8" fill="#047860"/><text x="255" y="167" fill="#fff" font-weight="600">capture</text>
+              <rect x="335" y="140" width="120" height="44" rx="8" fill="#047860"/><text x="395" y="167" fill="#fff" font-weight="600">ledger</text>
+              <rect x="475" y="140" width="120" height="44" rx="8" fill="#047860"/><text x="535" y="167" fill="#fff" font-weight="600">budgeting</text>
+              <rect x="335" y="230" width="120" height="44" rx="8" fill="#fff" stroke="#047860"/><text x="395" y="257">reporting</text>
+              <text x="255" y="210" fill="#5C5C56" font-size="11">parser · chat · import</text>
+              <text x="535" y="210" fill="#5C5C56" font-size="11">weekly targets</text>
+            </g>
+            <g stroke="#5C5C56" stroke-width="1.6" fill="none" marker-end="url(#ar)">
+              <path d="M140 67 H190"/>
+              <path d="M140 157 H190"/>
+              <path d="M195 180 C170 205 165 247 145 247"/>
+              <path d="M315 162 H330"/>
+              <path d="M455 162 H470"/>
+              <path d="M395 184 V225"/>
+              <path d="M535 184 C535 230 470 252 460 252"/>
+            </g>
+            <rect x="650" y="110" width="100" height="110" rx="12" fill="#fff" stroke="#E2E2DE"/>
+            <text x="700" y="150" font-weight="600">PostgreSQL</text><text x="700" y="170" fill="#5C5C56" font-size="11">one schema</text><text x="700" y="185" fill="#5C5C56" font-size="11">per module</text>
+            <path d="M615 165 H645" stroke="#5C5C56" stroke-width="1.6" marker-end="url(#ar)"/>
+          </g>
+        </svg>
+        <figcaption>Modules talk only through public contracts and events; no module reads another's tables. Capture turns chat, photos and imports into drafts, and ledger is the only writer of transactions. <a href="https://github.com/Arroziqi/lumbung-showcase/blob/main/docs/architecture.md">Full architecture →</a></figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>A chat message is recorded exactly once</h2>
+      <ol class="steps">
+        <li><b>Long poll</b><span>One API instance holds a PostgreSQL advisory lock and polls Telegram.</span></li>
+        <li><b>Update log</b><span>The update ID is unique; a redelivered update does nothing.</span></li>
+        <li><b>Parse</b><span><code>teh 10k, gula 15k</code> → 2 items, Rp25.000, category from history.</span></li>
+        <li><b>Record</b><span>Ledger writes the transaction in the same database transaction.</span></li>
+        <li><b>Outbox</b><span>The reply is stored too; the offset is acknowledged only after commit.</span></li>
+        <li><b>Reply</b><span>A job sends it with retries and backoff: “✅ Tercatat Rp25.000”.</span></li>
+      </ol>
+      <p class="note" style="margin-top:14px">A crash at any point loses nothing and duplicates nothing. <a href="https://github.com/Arroziqi/lumbung-showcase/blob/main/docs/telegram-bot.md">The bot in detail →</a></p>
     </section>
 
     <section>
@@ -80,6 +218,7 @@
         <div class="stat"><b>37</b><span>architecture decision records</span></div>
         <div class="stat"><b>59</b><span>API operations, contract-first (OpenAPI 3.1)</span></div>
         <div class="stat"><b>400</b><span>Go test functions, unit and integration</span></div>
+        <div class="stat"><b>193</b><span>web unit tests (Vitest)</span></div>
         <div class="stat"><b>33</b><span>Playwright journeys on phone and desktop</span></div>
       </div>
       <div class="grid" style="margin-top:24px">
@@ -88,7 +227,20 @@
         <div class="card"><h3>Correct money</h3><p>Integer Rupiah only, server-side totals, a budget engine pinned by golden test vectors.</p></div>
         <div class="card"><h3>Exactly-once chat</h3><p>Session-locked polling, an update log and a reply outbox, tested end to end with a fake Bot API.</p></div>
       </div>
-      <p style="margin-top:20px"><a href="https://github.com/Arroziqi/lumbung-showcase/blob/main/docs/architecture.md">Architecture</a> · <a href="https://github.com/Arroziqi/lumbung-showcase/blob/main/docs/engineering.md">How it was built</a></p>
+      <h3 style="margin:32px 0 12px">Read the case study</h3>
+      <div class="docs">
+        <a href="https://github.com/Arroziqi/lumbung-showcase/blob/main/docs/overview.md"><b>Product overview</b><span>features and their real status</span></a>
+        <a href="https://github.com/Arroziqi/lumbung-showcase/blob/main/docs/architecture.md"><b>Architecture</b><span>modules, request lifecycle, events</span></a>
+        <a href="https://github.com/Arroziqi/lumbung-showcase/blob/main/docs/domain/budget-engine.md"><b>Budget engine</b><span>worked example and charts</span></a>
+        <a href="https://github.com/Arroziqi/lumbung-showcase/blob/main/docs/telegram-bot.md"><b>Telegram bot</b><span>exactly-once processing</span></a>
+        <a href="https://github.com/Arroziqi/lumbung-showcase/blob/main/docs/capture.md"><b>Capture</b><span>parser, photo OCR, import</span></a>
+        <a href="https://github.com/Arroziqi/lumbung-showcase/blob/main/docs/data-model.md"><b>Data model</b><span>schema per module, ER diagrams</span></a>
+        <a href="https://github.com/Arroziqi/lumbung-showcase/blob/main/docs/security.md"><b>Security</b><span>token rotation, tenant isolation</span></a>
+        <a href="https://github.com/Arroziqi/lumbung-showcase/blob/main/docs/quality.md"><b>Quality</b><span>test pyramid, CI pipeline</span></a>
+        <a href="https://github.com/Arroziqi/lumbung-showcase/blob/main/docs/delivery.md"><b>Delivery</b><span>timeline M1–M18</span></a>
+        <a href="https://github.com/Arroziqi/lumbung-showcase/blob/main/docs/engineering.md"><b>Engineering process</b><span>spec-first traceability</span></a>
+        <a href="https://github.com/Arroziqi/lumbung-showcase/blob/main/docs/decisions.md"><b>Decisions</b><span>key ADRs and why</span></a>
+      </div>
     </section>
 
     <section>
@@ -98,7 +250,7 @@
         <img src="docs/screenshots/budget-mobile.png" alt="Budget with weekly targets">
         <img src="docs/screenshots/overview-dark-mobile.png" alt="Overview in dark theme">
         <img class="wide" src="docs/screenshots/transactions-desktop.png" alt="Transaction history">
-        <img class="wide" src="docs/screenshots/trends-desktop.png" alt="Spending trends">
+        <img class="wide" src="docs/screenshots/trends-desktop.png" alt="Spending trends (designed in the prototype, not built yet)">
       </div>
     </section>
 
