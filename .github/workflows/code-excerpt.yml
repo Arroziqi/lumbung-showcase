@@ -1,0 +1,53 @@
+# Tests the published excerpt in code/. GitHub Pages is separate: it publishes the main branch
+# by itself (Settings → Pages), and this workflow has read-only access and deploys nothing.
+name: code excerpt
+on:
+  push:
+    branches: [main]
+    paths: ['code/**', '.github/workflows/code-excerpt.yml']
+  pull_request:
+    paths: ['code/**', '.github/workflows/code-excerpt.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: code-excerpt-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  go:
+    name: Go (format, vet, tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: code/services/api
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: code/services/api/go.mod
+          cache: false # no external dependencies
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || (gofmt -d . && exit 1)
+      - run: go vet ./...
+      - run: go test -race -cover ./...
+  web:
+    name: Web (typecheck, tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: code/apps/web
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: code/apps/web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test

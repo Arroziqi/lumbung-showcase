@@ -11,7 +11,8 @@ The testing strategy has four goals, in this order:
 
 ## The test pyramid, with real counts
 
-Counted in the private repository on 21 December 2026.
+Counted in the private repository on 21 December 2026. A small part of these tests is public
+and runs in this repository's own CI: see the [code excerpt](../code/README.md).
 
 ```mermaid
 flowchart TB
@@ -54,7 +55,7 @@ pie showData
 
 | Test | What it guards |
 | ---- | -------------- |
-| **Golden vectors** (TV-001 … TV-018, TV-C1 … TV-C6) | Every row of the budget-engine specification is a named test; numbers re-computed by hand first. |
+| **Golden vectors** (TV-001 … TV-018, TV-C1 … TV-C6) | Every row of the budget-engine specification is a named test; numbers re-computed by hand first. Since 28 December 2026 [a test](../code/services/api/internal/archtest/vectors_test.go) fails when a row has none. [Read them](../code/services/api/internal/modules/budgeting/internal/domain/engine_test.go). |
 | **Property tests** | `Σ targets = budget` for random inputs; segment rules for every month 2000–2100; random item lists checked against `math/big`. |
 | **Amounts parity fixture** | One JSON file of money cases read by both a Go test and a web test, so the server and the form preview compute identical totals. It found a precision bug above 2^53 in the browser, fixed with `BigInt`. |
 | **Parser vectors and a real corpus** | PV-001 … PV-039 plus real household lines; accuracy gate ≥ 90 %. |
@@ -63,7 +64,7 @@ pie showData
 | **Concurrency** | Simultaneous budget changes and reads end as if run one by one; two owners demoting each other leave exactly one; an invitation link is accepted once. Removing the row lock makes the test fail. |
 | **Exactly-once chat** | Redelivered updates and restarts produce no second transaction and no second reply. |
 | **Fuzzing** | The XLSX and CSV readers (files from strangers), 30 s per target in CI. |
-| **Architecture test** | Fails on a forbidden import between modules or layers. |
+| **Architecture test** | Fails on a forbidden import between modules or layers. [Read it](../code/services/api/internal/archtest/rules.go). |
 | **Performance gate** | 10.000 seeded transactions; p95 limits for the dashboard (300 ms), recording (200 ms), the chat reply (2 s), parsing (50 ms), a 1.000-row import preview (2 s). |
 | **Accessibility** | axe-core WCAG 2.0/2.1 A and AA rules on every screen and state, both viewports; any violation fails. |
 | **Test clock** | E2E runs at a fixed date so week boundaries are deterministic; refused outside test mode. |

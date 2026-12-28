@@ -80,7 +80,7 @@ by". The rules that keep this map honest:
    keys or joins**; references across modules are plain UUIDs checked in code.
 6. These rules are **enforced by the compiler and a test**, not by convention: each module's
    private code lives under its own Go `internal/` folder, which other modules cannot import,
-   and an architecture test (`archtest`) fails the build on a forbidden import.
+   and an architecture test ([`archtest`](../code/services/api/internal/archtest/rules.go)) fails the build on a forbidden import.
 
 ### Inside one module
 

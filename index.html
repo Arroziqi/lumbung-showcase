@@ -150,6 +150,16 @@
     .mod { transition: transform .3s var(--ease); transform-box: fill-box; transform-origin: center; }
     .arch g.node:hover .mod { transform: scale(1.06); }
 
+    /* code excerpt */
+    .codebox { margin: 0 0 20px; border-radius: var(--radius); overflow: hidden; background: #0B1220; box-shadow: var(--shadow); }
+    .codebox figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 12px 20px; border-bottom: 1px solid rgba(255,255,255,.1); color: #9CA3AF; font: 600 .85rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .codebox a { color: #6EE7B7; }
+    .codebox pre { margin: 0; padding: 20px; overflow-x: auto; }
+    .codebox pre:focus-visible { outline: 2px solid #6EE7B7; outline-offset: -2px; border-radius: 0 0 var(--radius) var(--radius); }
+    .codebox code { display: block; width: max-content; padding: 0; background: none; color: #E5E7EB; font-size: .82rem; font-weight: 400; line-height: 1.6; }
+    .codebox i { font-style: normal; color: #6EE7B7; } .codebox b { font-weight: 400; color: #FCD34D; } .codebox em { font-style: normal; color: #9CA3AF; }
+    .card .more { margin-top: 14px; font-weight: 600; }
+
     /* steps */
     .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; counter-reset: s; position: relative; }
     .steps::before { content: ""; position: absolute; top: 34px; left: 8%; right: 8%; height: 2px; background: var(--line); z-index: 0; }
@@ -239,6 +249,7 @@
     <ul>
       <li><a href="#features">Features</a></li>
       <li><a href="#budget">Budget</a></li>
+      <li><a href="#code">Code</a></li>
       <li><a href="#architecture">Architecture</a></li>
       <li><a href="#bot">Bot</a></li>
       <li><a href="#quality">Quality</a></li>
@@ -256,6 +267,7 @@
         <p class="lead reveal" style="--i:2">Lumbung tracks a family's spending with weekly targets that re-balance themselves, a Telegram bot that records <code>teh 10k, gula 15k</code>, and receipt photos read by a self-hosted OCR.</p>
         <div class="cta reveal" style="--i:3">
           <a class="btn primary" href="demo/prototype/#/overview">▶ Open the live demo <span class="arrow">→</span></a>
+          <a class="btn ghost" href="https://github.com/Arroziqi/lumbung-showcase/tree/main/code">Read the code</a>
           <a class="btn ghost" href="https://github.com/Arroziqi/lumbung-showcase">Read the case study</a>
         </div>
       </div>
@@ -368,6 +380,56 @@
             <p class="note">Integer rupiah only; the largest-remainder method keeps the sum exact (516.667 + 516.667 + 516.666 = 1.500.000). These rows are golden test vectors in the specification, and the engine is tested against them. <a href="https://github.com/Arroziqi/lumbung-showcase/blob/main/docs/domain/budget-engine.md">How the engine works →</a></p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="code">
+      <div class="wrap">
+        <div class="reveal">
+          <span class="eyebrow">Real code</span>
+          <h2>Read the code</h2>
+          <p class="sub">An excerpt of the private repository, with its specification and tests. This function splits a budget over the days left in whole rupiah; the parts always add up.</p>
+        </div>
+        <figure class="codebox reveal" style="--i:1">
+          <figcaption><span>distribute.go</span><a href="https://github.com/Arroziqi/lumbung-showcase/blob/main/code/services/api/internal/modules/budgeting/internal/domain/distribute.go">Open on GitHub →</a></figcaption>
+          <pre tabindex="0" aria-label="Go source of the Distribute function"><code><em>// Distribute splits allocatable over segments by their day counts (BR-009, budget</em>
+<em>// engine §3): floor shares, then one more rupiah to the segments with the largest</em>
+<em>// remainders, ties broken by the earlier segment. Σ result = allocatable; when</em>
+<em>// allocatable ≤ 0 every target is 0. days must be 1..7 per segment.</em>
+<i>func</i> Distribute(allocatable <b>money.IDR</b>, days []<b>int</b>) []<b>money.IDR</b> {
+    out := make([]<b>money.IDR</b>, len(days))
+    <i>if</i> len(days) == 0 || allocatable &lt;= 0 {
+        <i>return</i> out
+    }
+    total := <b>int64</b>(0)
+    <i>for</i> _, d := <i>range</i> days {
+        total += <b>int64</b>(d)
+    }
+    a := <b>int64</b>(allocatable)
+    rem := make([]<b>int64</b>, len(days))
+    var sum <b>int64</b>
+    <i>for</i> i, d := <i>range</i> days {
+        out[i] = <b>money.IDR</b>(a * <b>int64</b>(d) / total) <em>// ≤ 10^12 × 7: fits int64</em>
+        rem[i] = a * <b>int64</b>(d) % total
+        sum += <b>int64</b>(out[i])
+    }
+    order := make([]<b>int</b>, len(days))
+    <i>for</i> i := <i>range</i> order {
+        order[i] = i
+    }
+    sort.SliceStable(order, <i>func</i>(x, y <b>int</b>) <b>bool</b> { <i>return</i> rem[order[x]] &gt; rem[order[y]] }) <em>// stable keeps the earlier segment first on ties</em>
+    <i>for</i> i := <b>int64</b>(0); i &lt; a-sum; i++ {
+        out[order[i]]++
+    }
+    <i>return</i> out
+}</code></pre>
+        </figure>
+        <div class="grid">
+          <div class="card reveal" style="--i:0"><h3>Budget engine in Go</h3><p>Pure functions with no database, no clock and no floats. A test fails when a golden vector in the specification has no test.</p><p class="more"><a href="https://github.com/Arroziqi/lumbung-showcase/tree/main/code/services/api/internal/modules/budgeting/internal/domain">Engine and tests →</a></p></div>
+          <div class="card reveal" style="--i:1"><h3>Budget screen in React</h3><p>TypeScript, TanStack Query and a client typed from the API contract, with component and unit tests.</p><p class="more"><a href="https://github.com/Arroziqi/lumbung-showcase/tree/main/code/apps/web/src/features/budgeting">Page, hooks and tests →</a></p></div>
+          <div class="card reveal" style="--i:2"><h3>Working with AI agents</h3><p>The agent manual, a skill for money logic, and open questions that the owner decides, one of them from real data.</p><p class="more"><a href="https://github.com/Arroziqi/lumbung-showcase/tree/main/code/ai-workflow">Manual and skill →</a></p></div>
+        </div>
+        <p class="note reveal" style="margin-top:22px">All rights reserved, published for review only. <a href="https://github.com/Arroziqi/lumbung-showcase/tree/main/code">What is included, what was changed and how to run it →</a></p>
       </div>
     </section>
 
@@ -499,7 +561,7 @@
           <div class="reveal"><span class="eyebrow">About the demo</span></div>
           <div class="about">
             <p class="reveal">The demo is the clickable prototype every screen was designed and reviewed in. It runs in your browser with sample data (the fictional “Keluarga Ani”), so nothing you type leaves your device. Use the toolbar to switch screen, phone or desktop size, theme, role, and empty, loading or error states. The UI is in Bahasa Indonesia.</p>
-            <p class="reveal" style="--i:1">The application source code is private because a commercial edition is in development. I am glad to walk through it in an interview.</p>
+            <p class="reveal" style="--i:1"><a href="https://github.com/Arroziqi/lumbung-showcase/tree/main/code">An excerpt of the real code</a> is public: the budget engine, the budget screen and their tests. The rest of the source is private because a commercial edition is in development. I am glad to walk through it in an interview.</p>
           </div>
         </div>
 

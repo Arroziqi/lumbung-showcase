@@ -7,6 +7,11 @@ targets and re-balances the weeks that are still ahead after every week, using w
 household actually spent. It is a set of **pure functions** with no database, no clock and
 no network, pinned by **golden test vectors** written in the specification before the code.
 
+**Read the source:** [`distribute.go`](../../code/services/api/internal/modules/budgeting/internal/domain/distribute.go)
+· [`engine.go`](../../code/services/api/internal/modules/budgeting/internal/domain/engine.go)
+· [tests](../../code/services/api/internal/modules/budgeting/internal/domain/engine_test.go)
+· [specification](../../code/docs/04-domain/budget-engine.md)
+
 > **In one sentence:** spend less this week and next week's target goes up; spend more and
 > it goes down, but a week that is over is never rewritten.
 

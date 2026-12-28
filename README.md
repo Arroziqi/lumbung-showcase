@@ -12,6 +12,8 @@
 <p align="center">
   <a href="https://arroziqi.github.io/lumbung-showcase/"><b>▶ Open the live demo</b></a>
   &nbsp;·&nbsp;
+  <a href="code/README.md"><b>Read the code</b></a>
+  &nbsp;·&nbsp;
   <a href="docs/overview.md">Overview</a>
   &nbsp;·&nbsp;
   <a href="docs/architecture.md">Architecture</a>
@@ -22,10 +24,12 @@
 ---
 
 > **About this repository.** This is the public showcase of Lumbung: a clickable demo,
-> screenshots and an engineering write-up with diagrams. The application source code is
-> private because a commercial edition is planned; I am happy to walk through it in an
-> interview. Every number on these pages was counted in the private repository on
-> 21 December 2026.
+> screenshots, an engineering write-up with diagrams, and a
+> [**runnable excerpt of the real code**](code/README.md): the Go budget engine, the React
+> budget screen, their tests and the agent instructions. The rest of the source is private
+> because a commercial edition is planned; I am happy to walk through it in an interview.
+> Every number on these pages was counted in the private repository on 21 December 2026,
+> except in `code/`, which states its own.
 
 ## In 30 seconds
 
@@ -64,6 +68,7 @@ flowchart LR
 
 | Page | What you will find |
 | ---- | ------------------ |
+| [**Code excerpt**](code/README.md) | Real Go and TypeScript/React code with its specification and tests, checked by CI |
 | [Product overview](docs/overview.md) | The problem, the user journey, every feature with its real status, product principles |
 | [Architecture](docs/architecture.md) | System context, module map and dependency rules, request lifecycle, events, jobs, deployment, evolution path |
 | [Budget engine](docs/domain/budget-engine.md) | The adaptive weekly budget, with a worked example and charts of targets re-balancing |
@@ -139,7 +144,8 @@ tested against them.
   from the contract and every server response is validated against it in tests.
 - **Modular monolith in Go.** Seven bounded contexts (identity, household, ledger, budgeting,
   reporting, capture, notification), each with its own PostgreSQL schema and public contract.
-  Boundaries are enforced by the compiler and an architecture test. → [architecture](docs/architecture.md)
+  Boundaries are enforced by the compiler and an architecture test.
+  → [architecture](docs/architecture.md) · [the rules in code](code/services/api/internal/archtest/rules.go)
 - **Money done right.** Integer rupiah everywhere, no floats; totals and allocations computed on
   the server only; one shared fixture keeps the Go and web calculations identical.
 - **An Indonesian entry parser.** Reads `10k`, `10rb`, `1,5jt`, `telur 2 kg @13k`, `kemarin`,
@@ -187,8 +193,9 @@ loading or error states. The UI is in Bahasa Indonesia.
 
 Lumbung adalah aplikasi pencatat pengeluaran rumah tangga dengan target mingguan yang
 menyesuaikan diri, bot Telegram, dan pembaca foto struk. Repositori ini berisi demo,
-tangkapan layar, dan dokumentasi teknis bergambar; kode sumbernya privat.
+tangkapan layar, dokumentasi teknis bergambar, dan [cuplikan kode asli](code/README.md) yang
+bisa dibaca dan dijalankan; selebihnya kode sumbernya privat.
 
 ---
 
-© 2026 Arroziqi. All rights reserved. The demo and images are shared for portfolio viewing only.
+© 2026 Arroziqi. All rights reserved. The demo, images and [code excerpt](code/NOTICE.md) are shared for portfolio viewing only; this is not open source.

@@ -82,7 +82,7 @@ flowchart TD
 | New technology | Needs an ADR and a row in the tech radar. "We might need it later" is not a reason. |
 | Dependencies | Standard library first: the Telegram client and the XLSX reader are hand-written for that reason. |
 | Honest reporting | Each progress note says what was done, what was not done, and what was not verified. |
-| Working with AI coding agents | The repository has an agent manual and the constitution has a section for AI agents: read the rules first, stay in scope, never invent requirements, keep docs and code consistent in the same change, and report plainly. |
+| Working with AI coding agents | The repository has an agent manual and the constitution has a section for AI agents: read the rules first, stay in scope, never invent requirements, keep docs and code consistent in the same change, and report plainly. Published: [the manual](../code/ai-workflow/AGENTS.md), [one skill](../code/ai-workflow/skills/financial-logic/SKILL.md) and [five open questions](../code/docs/00-governance/open-questions.md) where the owner decided or an agent recommended. |
 
 ## Design as code
 
