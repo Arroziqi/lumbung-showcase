@@ -83,6 +83,7 @@ flowchart TD
 | Dependencies | Standard library first: the Telegram client and the XLSX reader are hand-written for that reason. |
 | Honest reporting | Each progress note says what was done, what was not done, and what was not verified. |
 | Working with AI coding agents | The repository has an agent manual and the constitution has a section for AI agents: read the rules first, stay in scope, never invent requirements, keep docs and code consistent in the same change, and report plainly. Published: [the manual](../code/ai-workflow/AGENTS.md), [one skill](../code/ai-workflow/skills/financial-logic/SKILL.md) and [five open questions](../code/docs/00-governance/open-questions.md) where the owner decided or an agent recommended. |
+| Independent AI review | Since 29 December 2026 a [read-only reviewer agent](../code/ai-workflow/agents/reviewer.md) must review each pull request into a main line before merge, and a [hook](../code/ai-workflow/hooks/merge-on-green.sh) stops Claude Code from merging while checks are not green. Both are new and have [known limits](../code/ai-workflow/README.md#limits); the [review log summary](../code/ai-workflow/review-log.md) shows what happened so far. |
 
 ## Design as code
 

@@ -14,6 +14,14 @@ concurrency:
   group: code-excerpt-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  hooks:
+    name: Agent hooks (offline tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Hook tests (fake gh, nothing is merged)
+        run: bash code/ai-workflow/hooks/test-hooks.sh
   go:
     name: Go (format, vet, tests)
     runs-on: ubuntu-latest
